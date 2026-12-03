@@ -1,3 +1,6 @@
+import sys
+
+
 def main() -> None:
     grid: list[list[bool]] = []
     with open("input.txt") as file:
@@ -7,8 +10,10 @@ def main() -> None:
                 if c == "\n":
                     break
                 grid[-1].append(c == "#")
-    print(part_one(grid))
-    print(part_two(grid))
+    if sys.argv[1] == "two":
+        print(part_two(grid))
+    else:
+        print(part_one(grid))
 
 
 def part_one(grid: list[list[bool]]) -> int:

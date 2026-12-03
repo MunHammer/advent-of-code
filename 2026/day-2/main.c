@@ -2,30 +2,35 @@
 #include <stdlib.h>
 #include <string.h>
 
-constexpr bool PART_TWO = true;
 constexpr int INPUT_LEN = 2000;
 
-void part_one(char *input);
+unsigned int part_one(char *input);
 char *part_two(char *input);
 
-int main(void) {
+int main(int argc, char **argv) {
+  bool do_part_two = argc == 1 ? false : strcmp(argv[1],"two") == 0;
+
   FILE *input_txt = fopen("input.txt", "r");
   char input[INPUT_LEN];
-  fgets(input, INPUT_LEN, input_txt);
-  if (PART_TWO) {
+  if (fgets(input, INPUT_LEN, input_txt) == nullptr) {
+    return 1;
+  }
+
+  if (do_part_two) {
     char *rearranged = part_two(input);
-    part_one(rearranged);
+    printf("Result of part two: %d\n", part_one(rearranged));
     free(rearranged);
   } else {
-    part_one(input);
+    printf("Result of part one: %u\n", part_one(input));
   }
   return 0;
 }
-void part_one(char *input) {
-  int place = 0;
+unsigned int part_one(char *input) {
+  unsigned int place = 0;
   char string[] = "roygbv";
   char c;
-  unsigned long int length = strlen(input);
+  unsigned long int length = strlen(input) - 1;
+
   for (unsigned long int i = 0; i < length; i++) {
     c = input[i];
     while (true) {
@@ -34,15 +39,15 @@ void part_one(char *input) {
       }
     }
   }
-  printf("\n%d\n", place);
+  return place;
 }
 char *part_two(char *input) {
-  int r = 0;
-  int o = 0;
-  int y = 0;
-  int g = 0;
-  int b = 0;
-  int v = 0;
+  unsigned int r = 0;
+  unsigned int o = 0;
+  unsigned int y = 0;
+  unsigned int g = 0;
+  unsigned int b = 0;
+  unsigned int v = 0;
 
   unsigned long int length = strlen(input);
   for (unsigned long int i = 0; i < length; i++) {
@@ -68,28 +73,27 @@ char *part_two(char *input) {
     }
   }
 
-  // printf("%d\n", );
-  int output_thing = 0;
+  int offset = 0;
   char *output = malloc(sizeof(char[r + o + y + g + b + v + 5]));
 
-  for (int i = 0; i < r; i++) {
-    output[output_thing++] = 'r';
+  for (unsigned int i = 0; i < r; i++) {
+    output[offset++] = 'r';
   }
-  for (int i = 0; i < v; i++) {
-    output[output_thing++] = 'v';
+  for (unsigned int i = 0; i < v; i++) {
+    output[offset++] = 'v';
   }
-  for (int i = 0; i < b; i++) {
-    output[output_thing++] = 'b';
+  for (unsigned int i = 0; i < b; i++) {
+    output[offset++] = 'b';
   }
-  for (int i = 0; i < g; i++) {
-    output[output_thing++] = 'g';
+  for (unsigned int i = 0; i < g; i++) {
+    output[offset++] = 'g';
   }
-  for (int i = 0; i < y; i++) {
-    output[output_thing++] = 'y';
+  for (unsigned int i = 0; i < y; i++) {
+    output[offset++] = 'y';
   }
-  for (int i = 0; i < o; i++) {
-    output[output_thing++] = 'o';
+  for (unsigned int i = 0; i < o; i++) {
+    output[offset++] = 'o';
   }
-  output[output_thing] = '\0';
+  output[offset] = '\0';
   return output;
 }
