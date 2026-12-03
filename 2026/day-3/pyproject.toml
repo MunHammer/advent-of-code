@@ -1,0 +1,15 @@
+[project]
+name = "munhammer-advent-of-code-day-3"
+version = "0.1.0"
+description = "My advent of code day 3 solution, written in Python"
+readme = "README.md"
+requires-python = ">=3.14"
+authors = [{ name = "MunHammer", email = "munhammer@munhammer.com" }]
+dependencies = []
+
+[project.scripts]
+day-3 = "munhammer_advent_of_code_day_3:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
