@@ -25,7 +25,8 @@ void part_one(char *input) {
   int place = 0;
   char string[] = "roygbv";
   char c;
-  for (unsigned long int i = 0; i < strlen(input); i++) {
+  unsigned long int length = strlen(input);
+  for (unsigned long int i = 0; i < length; i++) {
     c = input[i];
     while (true) {
       if (string[(++place) % 6] == c) {
@@ -43,7 +44,8 @@ char *part_two(char *input) {
   int b = 0;
   int v = 0;
 
-  for (unsigned long int i = 0; i < strlen(input); i++) {
+  unsigned long int length = strlen(input);
+  for (unsigned long int i = 0; i < length; i++) {
     switch (input[i]) {
     case 'r':
       r++;
